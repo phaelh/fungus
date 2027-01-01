@@ -1,1357 +1,494 @@
-<!DOCTYPE HTML>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Raphael Harris</title>
+<style>
+/* Mobile-first base styles */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-  <title>Dor Verbin</title>
-  
-  <meta name="author" content="Dor Verbin">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+    line-height: 1.55;
+    color: #222;
+    background: #fff;
+    font-size: 1rem;
+    overflow-x: hidden;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .profile-photo {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    background: #e8e8e8;
+  }
+
+  .name {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0 0 0.4em 0;
+    line-height: 1.2;
+  }
+
+  .bio {
+    text-align: justify;
+    margin: 0.5em 0 1em 0;
+    font-size: 0.95rem;
+  }
+
+  .links {
+    margin: 0.8em 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .links a {
+    color: #1a73e8;
+    text-decoration: none;
+    padding: 0.35rem 0.25rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .links a:hover,
+  .links a:focus {
+    text-decoration: underline;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    margin: 1.75rem 0 0.5rem 0;
+    font-weight: 600;
+  }
+
+  .interest {
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .pub {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    align-items: stretch;
+  }
+
+  .thumb {
+    width: 100%;
+    max-width: 200px;
+    height: 110px;
+    object-fit: cover;
+    background: #f4f4f4;
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1a73e8;
+    margin: 0 0 0.25em 0;
+    line-height: 1.35;
+  }
+
+  .title a {
+    color: #1a73e8;
+    text-decoration: none;
+  }
+
+  .title a:hover,
+  .title a:focus {
+    text-decoration: underline;
+  }
+
+  .authors {
+    margin: 0.2em 0;
+    font-size: 0.95rem;
+    word-wrap: break-word;
+  }
+
+  .authors strong {
+    font-weight: 700;
+  }
+
+  .venue {
+    color: #444;
+    margin: 0.15em 0;
+    font-size: 0.9rem;
+    word-wrap: break-word;
+  }
+
+  .links-row {
+    margin: 0.35em 0 0.5em 0;
+    font-size: 0.9rem;
+  }
+
+  .links-row a {
+    color: #1a73e8;
+    text-decoration: none;
+    padding: 0.3rem 0.15rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .links-row a:hover,
+  .links-row a:focus {
+    text-decoration: underline;
+  }
+
+  .cited {
+    color: #666;
+  }
+
+  /* Tablet and up (≥ 600px) */
+  @media (min-width: 600px) {
+    body {
+      padding: 2rem 1.5rem;
+    }
+
+    header {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      gap: 1.75rem;
+    }
+
+    .profile-photo {
+      width: 170px;
+      height: 170px;
+    }
+
+    .name {
+      font-size: 2.1rem;
+    }
+
+    .links {
+      justify-content: flex-start;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+    }
+
+    .pub {
+      flex-direction: row;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .thumb {
+      width: 140px;
+      height: 100px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 1.12rem;
+    }
+  }
+
+  /* Desktop (≥ 900px) */
+  @media (min-width: 900px) {
+    body {
+      padding: 2.5rem 1.5rem;
+    }
+
+    .profile-photo {
+      width: 200px;
+      height: 200px;
+    }
+
+    .name {
+      font-size: 2.4rem;
+    }
+
+    header {
+      gap: 2.5rem;
+    }
+
+    .pub {
+      gap: 1.8rem;
+    }
+
+    .thumb {
+      width: 170px;
+      height: 120px;
+    }
+
+    .title {
+      font-size: 1.18rem;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+    }
+  }
+
+  /* Prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+</style>
 </head>
-
 <body>
-  <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr style="padding:0px">
-            <td style="padding:2.5%;width:63%;vertical-align:middle">
-              <p style="text-align:center">
-                <name>Dor Verbin</name>
-              </p>
-                <p>I'm a research scientist at <a href="https://deepmind.google/">Google DeepMind</a> in San Francisco. Before that I got my Ph.D. in computer science from the Harvard School of Engineering and Applied Sciences, where I was advised by <a href="https://www.eecs.harvard.edu/~zickler">Todd Zickler</a>.
-              <p>
-                  Previously, I received a double B.Sc. in physics and in electrical engineering from Tel Aviv University, after which I spent a couple of years as a researcher at Camerai (<a href="https://techcrunch.com/2020/08/20/report-apple-quietly-acquired-israels-camerai-formerly-tipit-a-specialist-in-ar-and-camera-tech/?guccounter=1&guce_referrer=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8&guce_referrer_sig=AQAAAEQ5bvbkxuCEk6x6uaeBWTaK-GmbMx7IB3uQVR8zascIy4NcT9gMavOOmWfwkqRsgP3Q8oUswEi_RaE9NPcSYPGAHn6aT9MLUQeZ3HwPYWIi9XMYQBQr1M2pwQH5f8nSthOPZ3HYGrdNEvZrJrLJRcOg8SoO1wmK5XYOLF1Lmk0Y">acquired</a> by Apple), working on real-time computer vision algorithms for mobile devices.
-              </p>
-              <p style="text-align:center">
-                <a href="mailto:dorverbin@gmail.com">Email</a> &nbsp/&nbsp
-                <!--<a href="data/CV.pdf">CV</a> &nbsp/&nbsp -->
-                <!--<a href="data/bio.txt">Bio</a> &nbsp/&nbsp -->
-                <a href="https://scholar.google.com/citations?user=r2CioPsAAAAJ">Google Scholar</a> &nbsp/&nbsp
-                <a href="https://twitter.com/dorverbin">Twitter</a> &nbsp/&nbsp
-                <a href="https://github.com/dorverbin/">Github</a>
-              </p>
-            </td>
-            <td style="padding:2.5%;width:40%;max-width:40%">
-              <a href="img/vd.jpg"><img style="width:100%;max-width:100%" alt="profile photo" src="img/vd.jpg" class="hoverZoomLink"></a>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <heading>Research</heading>
-              <p>
-                I am interested in computer vision and graphics. More specifically, I enjoy working on methods that use domain-specific knowledge of geometry, graphics, and physics, to improve computer vision systems.
-              </p>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
-            
-            
-            
-
-    <tr onmouseout="green_stop()" onmouseover="green_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='green_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/gr3en_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/gr3en_before.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function green_start() {
-            document.getElementById('green_image').style.opacity = "1";
-          }
-
-          function green_stop() {
-            document.getElementById('green_image').style.opacity = "0";
-          }
-          green_stop()
-        </script>
-      </td>
-  <td style="padding:20px;width:75%;vertical-align:middle">
-    <a href="https://arxiv.org/abs/2601.16272">
-      <papertitle>GR3EN: Generative Relighting for 3D Environments</papertitle>
-    </a>
-    <br>
-    <a href="https://xyxingx.github.io/">Xiaoyan Xing</a>, 
-    <a href="https://henzler.github.io/">Philipp Henzler</a>, 
-    <a href="https://hurjunhwa.github.io/">Junhwa Hur</a>,
-    <a href="">Runze Li</a>, 
-    <a href="https://jonbarron.info/">Jonathan T. Barron</a>, 
-    <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>, 
-    <strong>Dor Verbin</strong>
-    <br>
-    <em>SIGGRAPH</em>, 2026
-    <br>
-    <a href="https://gr3en-relight.github.io/">project page</a>
-    /
-    <a href="https://arxiv.org/abs/2601.16272">arXiv</a>
-    <p></p>
-    <p>
-      We fine-tune a generative model to relight a video given fine-grained control over the light source intensities. When applied to videos generated from a 3D reconstruction, we can then update the 3D reconstruction using the relit video, and get a relit 3D environment.
+<header>
+  <img class="profile-photo" src="img/profile.jpg" alt="Profile photo of David Raphael Harris">
+  <div>
+    <h1 class="name">David Raphael Harris</h1>
+    <p class="bio">Harris is a historian of science whose research spans the history of materials and biomedical research. A University of Georgia alumnus, he completed study there in 2025 before beginning his Ph.D. in History of Science at Auburn University in August 2026, focusing on the history of archaeological materials. He has also co-authored papers on hemoglobin purification, oxygen carriers, and polymerized hemoglobin, between 2008 and 2014.</p>
+    <p class="links">
+      <a href="mailto:phaelha@gmail.com">Email</a> &nbsp/&nbsp
+      <a href="https://scholar.google.com/citations?hl=en&user=1Aj62NkAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> &nbsp/&nbsp
+      <a href="https://x.com/ra_phaelink">Twitter</a> &nbsp/&nbsp
+      <a href="https://github.com/phaelh/">Github</a> &nbsp/&nbsp
+      <a href="https://youtube.com/@ra_phae.l">YouTube</a>
     </p>
-  </td>
-</tr>
-     
+  </div>
+</header>
 
-    <tr onmouseout="egs_stop()" onmouseover="egs_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='egs_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/egs_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/egs_before.png' width="160">
-        </div>
-        <script type="text/javascript">
-          function egs_start() {
-            document.getElementById('egs_image').style.opacity = "1";
-          }
+<h2>Research</h2>
+<p class="interest">
+  Since 2023, his research work explores the intersection of history of science and archaeology, using scientific analysis of archaeological materials to investigate questions of technology, production, trade and everyday life.
+</p>
 
-          function egs_stop() {
-            document.getElementById('egs_image').style.opacity = "0";
-          }
-          egs_stop()
-        </script>
-      </td>
-  <td style="padding:20px;width:75%;vertical-align:middle">
-    <a href="https://arxiv.org/abs/2605.29136">
-      <papertitle>Eulerian Gaussian Splatting using Hashed Probability Pyramids</papertitle>
-    </a>
-    <br>
-    <a href="">Mia G. Polansky</a>,
-    <a href="https://grgkopanas.github.io/">George Kopanas</a>, 
-    <a href="http://stephangarbin.com/">Stephan J. Garbin</a>, 
-    <a href="https://zickler.seas.harvard.edu/">Todd Zickler</a>, 
-    <strong>Dor Verbin</strong>
-    <br>
-    <em>CVPR</em>, 2026
-    <br>
-    <a href="https://euleriansplatting.github.io/">project page</a>
-    /
-    <a href="https://arxiv.org/abs/2605.29136">arXiv</a>
-    /
-    <a href="https://github.com/euleriansplatting/eulerian-splatting">code</a>
-    <p></p>
-    <p>
-      We reformulate 3D Gaussian Splatting using a probabilistic framework that combines the optimization dynamics of radiance fields with the fast rendering of 3DGS. The probabilistic approach enables optimization of 3D Gaussians without relying on heuristics like densification or pruning.
-    </p>
-  </td>
-</tr>            
+<div class="pub">
+  <img class="thumb" src="img/thumb1.png" alt="Thumbnail for publication 1">
+  <div>
+    <div class="title"><a href="https://www.proquest.com/docview/3253795037">Reassessing the Academic Reception of Moses Wharton Young's Neuroscience Contributions</a></div>
+    <div class="authors"><strong>DR Harris</strong></div>
+    <div class="venue">University of Georgia, Athens, GA, 2025</div>
+    <div class="links-row"><a href="https://www.proquest.com/docview/3253795037">ProQuest</a></div>
+  </div>
+</div>
 
+<div class="pub">
+  <img class="thumb" src="img/thumb2.png" alt="Thumbnail for publication 2">
+  <div>
+    <div class="title">Leishmaniasis: Recent epidemiological studies in the Middle East</div>
+    <div class="authors">C Knight, <strong>DR Harris</strong>, S Alshammari, A Gugssa, T Young, CM Lee</div>
+    <div class="venue">Frontiers in Microbiology 13 (doi:10.3389/fmicb.2022.1052478), 2023</div>
+    <div class="links-row"><span class="cited">Cited by: 134</span> / <a href="https://doi.org/10.3389/fmicb.2022.1052478">DOI</a></div>
+  </div>
+</div>
 
+<div class="pub">
+  <img class="thumb" src="img/thumb3.png" alt="Thumbnail for publication 3">
+  <div>
+    <div class="title"><a href="https://planning.dc.gov/page/indices-2016">INDICES 2016: A Statistical Index of District of Columbia Government Services</a></div>
+    <div class="authors">DC Government</div>
+    <div class="venue">2016</div>
+    <div class="links-row"><a href="https://planning.dc.gov/page/indices-2016">DC Planning</a></div>
+  </div>
+</div>
 
+<div class="pub">
+  <img class="thumb" src="img/thumb4.jpg" alt="Thumbnail for publication 4">
+  <div>
+    <div class="title">Hemoglobin regulates the migration of glioma cells along poly (ε-caprolactone)-aligned nanofibers</div>
+    <div class="authors">AD Roth, J Elmer, <strong>DR Harris</strong>, J Huntley, AF Palmer, T Nelson, JK Johnson, ...</div>
+    <div class="venue">Biotechnology progress 30 (5), 1214-1220, 2014</div>
+    <div class="links-row"><span class="cited">Cited by: 13</span></div>
+  </div>
+</div>
 
+<div class="pub">
+  <img class="thumb" src="img/thumb5.jpg" alt="Thumbnail for publication 5">
+  <div>
+    <div class="title">Down selection of polymerized bovine hemoglobins for use as oxygen releasing therapeutics in a guinea pig model</div>
+    <div class="authors">JH Baek, Y Zhou, <strong>DR Harris</strong>, DJ Schaer, AF Palmer, PW Buehler</div>
+    <div class="venue">Toxicological Sciences 127 (2), 567-581, 2012</div>
+    <div class="links-row"><span class="cited">Cited by: 57</span></div>
+  </div>
+</div>
 
-    <tr onmouseout="voronoi_stop()" onmouseover="voronoi_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='voronoi_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/voronoi_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/voronoi_before.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function voronoi_start() {
-            document.getElementById('voronoi_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb6.jpg" alt="Thumbnail for publication 6">
+  <div>
+    <div class="title">Small-volume resuscitation from hemorrhagic shock using high-molecular-weight tense-state polymerized hemoglobins</div>
+    <div class="authors">AF Palmer, N Zhang, Y Zhou, <strong>DR Harris</strong>, P Cabrales</div>
+    <div class="venue">Journal of Trauma and Acute Care Surgery 71 (4), 798-807, 2011</div>
+    <div class="links-row"><span class="cited">Cited by: 17</span></div>
+  </div>
+</div>
 
-          function voronoi_stop() {
-            document.getElementById('voronoi_image').style.opacity = "0";
-          }
-          voronoi_stop()
-        </script>
-      </td>
-  <td style="padding:20px;width:75%;vertical-align:middle">
-    <a href="https://arxiv.org/abs/2512.14180">
-      <papertitle>Spherical Voronoi: Directional Appearance as a Differentiable Partition of the Sphere</papertitle>
-    </a>
-    <br>
-    <a href="https://eidos.di.unito.it/author/francesco-di-sario/">Francesco Di Sario</a>, 
-    <a href="http://drebain.com/">Daniel Rebain</a>, 
-    <strong>Dor Verbin</strong>, 
-    <a href="https://eidos.di.unito.it/author/marco-grangetto/">Marco Grangetto</a>, 
-    <a href="https://theialab.ca/">Andrea Tagliasacchi</a>
-    <br>
-    <em>CVPR</em>, 2026
-    <br>
-    <a href="https://sphericalvoronoi.github.io/">project page</a>
-    /
-    <a href="https://arxiv.org/abs/2512.14180">arXiv</a>
-    /
-    <a href="https://github.com/sphericalvoronoi/sphericalvoronoi">code</a>
-    <p></p>
-    <p>
-      We introduce a Voronoi tesselation of the sphere and use it to model view-dependent appearance. We show that this representation outperforms existing representations like spherical Gaussians and spherical harmonics both in the standard radiance field setting, and when used to model spatially-varying light probes for scenes with complicated view-dependent appearance.
-    </p>
-  </td>
-</tr>            
-       
-            
-       
-            
-<tr onmouseout="fourier_stop()" onmouseover="fourier_start()">
-  <td style="padding:20px;width:25%;vertical-align:middle">
-    <div class="one">
-      <div class="two" id='fourier_image'>
-        <img src='img/fourier_after.jpg' width=100%>
-      </div>
-      <img src='img/fourier_before.jpg' width=100%>
-    </div>
-    <script type="text/javascript">
-      function fourier_start() {
-        document.getElementById('fourier_image').style.opacity = "1";
-      }
-      function fourier_stop() {
-        document.getElementById('fourier_image').style.opacity = "0";
-      }
-      fourier_stop()
-    </script>
-  </td>
-  <td style="padding:20px;width:75%;vertical-align:middle">
-    <a href="https://arxiv.org/abs/2605.24278">
-      <papertitle>Fourier Feature Pyramids for Physics-Informed Neural Networks</papertitle>
-    </a>
-    <br>
-    <a href="https://brandonyzhao.github.io/">Brandon Zhao</a>, 
-    <a href="https://roywangyx.github.io/">Yixuan Wang</a>, 
-    <a href="https://jonbarron.info/">Jonathan T. Barron</a>, 
-    <a href="https://users.cms.caltech.edu/~klbouman/">Katherine L. Bouman</a>, 
-    <strong>Dor Verbin</strong>, 
-    <a href="https://pratulsrinivasan.github.io/">Pratul P. Srinivasan</a>
-    <br>
-    <em>arXiv</em>, 2026
-    <br>
-    <a href="">project page</a>
-    /
-    <a href="https://arxiv.org/abs/2605.24278">arXiv</a>
-    <p></p>
-    <p>
-      We use a multiscale representation for numerically solving PDEs. We show that using a large, fixed collection of Fourier features significantly improves the solution, while still being efficient in terms of parameters and runtime.
-    </p>
-  </td>
-</tr>
-            
-    <tr onmouseout="foam_stop()" onmouseover="foam_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='foam_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/foam_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/foam_before.png' width="160">
-        </div>
-        <script type="text/javascript">
-          function foam_start() {
-            document.getElementById('foam_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb7.jpg" alt="Thumbnail for publication 7">
+  <div>
+    <div class="title">Structure of Greyhound hemoglobin: origin of high oxygen affinity</div>
+    <div class="authors">VS Bhatt, S Zaldivar-López, <strong>DR Harris</strong>, CG Couto, PG Wang, AF Palmer</div>
+    <div class="venue">Acta Crystallographica Section D: Biological Crystallography 67 (5), 395-402, 2011</div>
+    <div class="links-row"><span class="cited">Cited by: 9</span></div>
+  </div>
+</div>
 
-          function foam_stop() {
-            document.getElementById('foam_image').style.opacity = "0";
-          }
-          foam_stop()
-        </script>
-      </td>
-  <td style="padding:20px;width:75%;vertical-align:middle">
-    <a href="https://arxiv.org/abs/2604.24994">
-      <papertitle>Power Foam: Unifying Real-Time Differentiable Ray Tracing and Rasterization</papertitle>
-    </a>
-    <br>
-    <a href="https://shrisudhang.github.io/">Shrisudhan Govindarajan</a>, 
-    <a href="http://drebain.com/">Daniel Rebain</a>, 
-    <strong>Dor Verbin</strong>, 
-    <a href="https://www.cs.ubc.ca/~kmyi/">Kwang Moo Yi</a>, 
-    <a href="https://scholar.google.com/citations?user=1zqcBjcAAAAJ&hl=en">Anish Prabhu</a>, 
-    <a href="https://theialab.ca/">Andrea Tagliasacchi</a>
-    <br>
-    <em>arXiv</em>, 2026
-    <br>
-    <a href="https://powerfoam.github.io/">project page</a>
-    /
-    <a href="https://arxiv.org/abs/2604.24994">arXiv</a>
-    /
-    <a href="https://github.com/theialab/powerfoam">code</a>
-    <p></p>
-    <p>
-      We introduce a polyhedral representation to 3D radiance fields that can be rendered in real time, and provides identical results whether it is ray-traced or rasterized.  
-    </p>
-  </td>
-</tr>
-            
-    <tr onmouseout="rogr_stop()" onmouseover="rogr_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='rogr_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/rogr_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/rogr_before.png' width="160">
-        </div>
-        <script type="text/javascript">
-          function rogr_start() {
-            document.getElementById('rogr_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb8.png" alt="Thumbnail for publication 8">
+  <div>
+    <div class="title">Purification of hemoglobin from red blood cells using tangential flow filtration and immobilized metal ion affinity chromatography</div>
+    <div class="authors">J Elmer, <strong>DR Harris</strong>, AF Palmer</div>
+    <div class="venue">Journal of Chromatography B 879 (2), 131-138, 2011</div>
+    <div class="links-row"><span class="cited">Cited by: 52</span></div>
+  </div>
+</div>
 
-          function rogr_stop() {
-            document.getElementById('rogr_image').style.opacity = "0";
-          }
-          rogr_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="">
-            <papertitle>ROGR: Relightable 3D Objects using Generative Relighting</papertitle>
-        </a>
-        <br>
-        <a href="https://tangjiapeng.github.io/">Jiapeng Tang*</a>, 
-        <a href="https://www.linkedin.com/in/matthew-levine-21799667/">Matthew J. Levine*</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="http://stephangarbin.com/">Stephan J. Garbin</a>,
-        <a href="https://www.niessnerlab.org/">Matthias Nießner</a>,
-        <a href="http://ricardomartinbrualla.com/">Ricardo Martin Brualla</a>, 
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,           
-        <a href="https://henzler.github.io/">Philipp Henzler</a>
-        <br>
-          
-        <em>NeurIPS</em>, 2025 &nbsp <font color="red"><strong>(Spotlight)</strong></font>
-        <br>
-        <a href="https://tangjiapeng.github.io/ROGR/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2510.03163">arXiv</a>
-        <p></p>
-        <p></p>
-        <p>
-                We use a multi-view relighting model to build a lighting-conditioned NeRF that generalizes to unseen lighting and doesn't require per-lighting optimization
-        </p>
-      </td>
-    </tr>
-            
-            
-    <tr onmouseout="ever_stop()" onmouseover="ever_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='ever_image'>
-          <img src='img/ever_after.png' width=100%>
-        </div>
-          <img src='img/ever_before.png' width=100%>
-        </div>
-        <script type="text/javascript">
-          function ever_start() {
-            document.getElementById('ever_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb9.png" alt="Thumbnail for publication 9">
+  <div>
+    <div class="title">Synthesis, biophysical properties and pharmacokinetics of ultrahigh molecular weight tense and relaxed state polymerized bovine hemoglobins</div>
+    <div class="authors">PW Buehler, Y Zhou, P Cabrales, Y Jia, G Sun, <strong>DR Harris</strong>, AG Tsai, ...</div>
+    <div class="venue">Biomaterials 31 (13), 3723-3735, 2010</div>
+    <div class="links-row"><span class="cited">Cited by: 58</span></div>
+  </div>
+</div>
 
-          function ever_stop() {
-            document.getElementById('ever_image').style.opacity = "0";
-          }
-          ever_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://half-potato.gitlab.io/posts/ever/">
-            <papertitle>EVER: Exact Volumetric Ellipsoid Rendering for Real-time View Synthesis</papertitle>
-        </a>
-        <br>
-        <a href="https://half-potato.gitlab.io/">Alexander Mai</a>, 
-        <a href="https://phogzone.com/">Peter Hedman</a>,
-        <a href="https://grgkopanas.github.io/">George Kopanas</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://scholar.google.com/citations?user=ozNFrecAAAAJ&hl=en">David Futschik</a>,
-        <a href="https://xharlie.github.io/">Qiangeng Xu</a>,
-        <a href="https://jacobsschool.ucsd.edu/faculty/profile?id=253">Falko Kuester</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://www.zhangyinda.com/">Yinda Zhang</a>
-				<br>
-        <em>ICCV</em>, 2025 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
-        <br>
-        <a href="https://half-potato.gitlab.io/posts/ever/">project page</a>
-        /
-        <a href="https://github.com/half-potato/ever_training">code</a>
-        /
-        <a href="https://arxiv.org/abs/2410.01804">arXiv</a>
-        <p></p>
-        <p>
-				We raytrace constant-density ellipsoids, which results in a more accurate and flexible model compared with Gaussian splatting, while still running in real-time.
-        </p>
-      </td>
-    </tr>
-            
-            
+<div class="pub">
+  <img class="thumb" src="img/thumb10.png" alt="Thumbnail for publication 10">
+  <div>
+    <div class="title">Functional comparison of hemoglobin purified by different methods and their biophysical implications</div>
+    <div class="authors">J Elmer, PW Buehler, Y Jia, F Wood, <strong>DR Harris</strong>, AI Alayash, AF Palmer</div>
+    <div class="venue">Biotechnology and bioengineering 106 (1), 76-85, 2010</div>
+    <div class="links-row"><span class="cited">Cited by: 28</span></div>
+  </div>
+</div>
 
-            
-    <tr onmouseout="r2r_stop()" onmouseover="r2r_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='r2r_image'><video  width=100% muted autoplay loop>
-          <source src="img/r2r.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/r2r.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function r2r_start() {
-            document.getElementById('r2r_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb11.png" alt="Thumbnail for publication 11">
+  <div>
+    <div class="title">Tissue oxygenation after exchange transfusion with ultrahigh-molecular-weight tense-and relaxed-state polymerized bovine hemoglobins</div>
+    <div class="authors">P Cabrales, Y Zhou, <strong>DR Harris</strong>, AF Palmer</div>
+    <div class="venue">American Journal of Physiology-Heart and Circulatory Physiology 298 (3 …, 2010</div>
+    <div class="links-row"><span class="cited">Cited by: 31</span></div>
+  </div>
+</div>
 
-          function r2r_stop() {
-            document.getElementById('r2r_image').style.opacity = "0";
-          }
-          r2r_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://relight-to-reconstruct.github.io/">
-          <papertitle>Generative Multiview Relighting for
-              3D Reconstruction under Extreme Illumination Variation</papertitle>
-        </a>
-        <br>
-        <a href="https://hadizayer.github.io/">Hadi Alzayer</a>,
-        <a href="https://henzler.github.io/">Philipp Henzler</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://jbhuang0604.github.io/">Jia-Bin Huang</a>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>, 
-        <strong>Dor Verbin</strong>
-        <br>
-        <em>CVPR</em>, 2025 &nbsp <font color="red"><strong>(Highlight)</strong></font>
-        <br>
-        <a href="https://relight-to-reconstruct.github.io/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2412.15211">arXiv</a>
-        <p></p>
-        <p>
-				We train a generative model to turn images taken under extremely different illumination into a consistently-lit set of images, which can then be 3D reconstructed.
-        </p>
-      </td>
-    </tr>
-            
-            
-            
-    <tr onmouseout="simvs_stop()" onmouseover="simvs_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='simvs_image'><video  width=100% muted autoplay loop>
-          <source src="img/simvs.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/simvs.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function simvs_start() {
-            document.getElementById('simvs_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb12.png" alt="Thumbnail for publication 12">
+  <div>
+    <div class="title">The quaternary structure of tetrameric hemoglobin regulates the oxygen affinity of polymerized hemoglobin</div>
+    <div class="authors">AF Palmer, G Sun, <strong>DR Harris</strong></div>
+    <div class="venue">Biotechnology progress 25 (6), 1803-1809, 2009</div>
+    <div class="links-row"><span class="cited">Cited by: 33</span></div>
+  </div>
+</div>
 
-          function simvs_stop() {
-            document.getElementById('simvs_image').style.opacity = "0";
-          }
-          simvs_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://alextrevithick.github.io/simvs">
-          <papertitle>SimVS: Simulating World Inconsistencies for Robust View Synthesis</papertitle>
-        </a>
-        <br>
-        <a href="https://alextrevithick.github.io/">Alex Trevithick</a>,
-        <a href="https://scholar.google.com/citations?user=-KSDNZQAAAAJ&hl=en">Roni Paiss</a>,
-        <a href="https://henzler.github.io/">Philipp Henzler</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://www.cs.columbia.edu/~rundi/">Rundi Wu</a>,
-        <a href="https://hadizayer.github.io/">Hadi Alzayer</a>,
-        <a href="https://ruiqigao.github.io/">Ruiqi Gao</a>,
-        <a  href="https://poolio.github.io/">Ben Poole</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://holynski.org/">Aleksander Holynski</a>,
-        <a href="https://cseweb.ucsd.edu/~ravir/">Ravi Ramamoorthi</a>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>
-        <br>
-        <em>CVPR</em>, 2025
-        <br>
-        <a href="https://alextrevithick.github.io/simvs/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2412.07696">arXiv</a>
-        <p></p>
-        <p>
-        We use a video model to simulate inconsistencies during capture in order to learn how to get consistent 3D reconstructions from inconsistent captures.
-        </p>
-      </td>
-    </tr>
-                        
-            
-    <tr onmouseout="nerfcasting_stop()" onmouseover="nerfcasting_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='nerfcasting_image'><video  width=100% muted autoplay loop>
-          <source src="img/nerfcasting.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/nerfcasting.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function nerfcasting_start() {
-            document.getElementById('nerfcasting_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb13.png" alt="Thumbnail for publication 13">
+  <div>
+    <div class="title">Effects of the molecular mass of tense-state polymerized bovine hemoglobin on blood pressure and vasoconstriction</div>
+    <div class="authors">P Cabrales, G Sun, Y Zhou, <strong>DR Harris</strong>, AG Tsai, M Intaglietta, AF Palmer</div>
+    <div class="venue">Journal of applied physiology 107 (5), 1548-1558, 2009</div>
+    <div class="links-row"><span class="cited">Cited by: 96</span></div>
+  </div>
+</div>
 
-          function nerfcasting_stop() {
-            document.getElementById('nerfcasting_image').style.opacity = "0";
-          }
-          nerfcasting_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://dorverbin.github.io/nerf-casting">
-          <papertitle>NeRF-Casting: Improved View-Dependent Appearance with Consistent Reflections</papertitle>
-        </a>
-        <br>
-				
-        <strong>Dor Verbin</strong>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <a href="https://phogzone.com/">Peter Hedman</a>,
-        <a href="https://benattal.github.io/">Benjamin Attal</a>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-        <a href="https://szeliski.org/RichardSzeliski.htm">Richard Szeliski</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>
-        <br>
-        <em>SIGGRAPH Asia</em>, 2024
-        <br>
-        <a href="https://dorverbin.github.io/nerf-casting">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2405.14871">arXiv</a>
-        <p></p>
-        <p>
-        Casting reflection cones inside NeRF lets us synthesize photorealistic specularities in real-world scenes.
-        </p>
-      </td>
-    </tr>
-            
-    <tr onmouseout="illum_stop()" onmouseover="illum_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='illum_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/illum.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/illum.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function illum_start() {
-            document.getElementById('illum_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb14.jpg" alt="Thumbnail for publication 14">
+  <div>
+    <div class="title">Purification of hemoglobin by tangential flow filtration with diafiltration</div>
+    <div class="authors">J Elmer, <strong>DR Harris</strong>, G Sun, AF Palmer</div>
+    <div class="venue">Biotechnology progress 25 (5), 1402-1410, 2009</div>
+    <div class="links-row"><span class="cited">Cited by: 55</span></div>
+  </div>
+</div>
 
-          function illum_stop() {
-            document.getElementById('illum_image').style.opacity = "0";
-          }
-          illum_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://illuminerf.github.io/">
-			<papertitle>IllumiNeRF: 3D Relighting without Inverse Rendering</papertitle>
-        </a>
-        <br>
-        <a href="https://xiaoming-zhao.com/">Xiaoming Zhao</a>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://keunhong.com/">Keunhong Park</a>,
-        <a href="http://ricardomartinbrualla.com/">Ricardo Martin Brualla</a>, 
-        <a href="https://henzler.github.io/">Philipp Henzler</a>
-        <br>
-        <em>NeurIPS</em>, 2024
-        <br>
-        <a href="https://illuminerf.github.io">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2406.06527">arXiv</a>
-        <p></p>
-        <p>
-				We do 3D relighting by sampling from a single-image relighting diffusion model, and distilling it into a latent-variable NeRF.
-        </p>
-      </td>
-    </tr>
+<div class="pub">
+  <img class="thumb" src="img/thumb15.jpg" alt="Thumbnail for publication 15">
+  <div>
+    <div class="title">Tangential flow filtration of hemoglobin</div>
+    <div class="authors">AF Palmer, G Sun, <strong>DR Harris</strong></div>
+    <div class="venue">Biotechnology progress 25 (1), 189-199, 2009</div>
+    <div class="links-row"><span class="cited">Cited by: 126</span></div>
+  </div>
+</div>
 
-            
-    <tr onmouseout="flash_cache_stop()" onmouseover="flash_cache_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='flash_cache_image'><video  width=100% muted autoplay loop>
-          <source src="img/flash_cache.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/flash_cache.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function flash_cache_start() {
-            document.getElementById('flash_cache_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb16.png" alt="Thumbnail for publication 16">
+  <div>
+    <div class="title">Modern cross‐linking strategies for synthesizing acellular hemoglobin‐based oxygen carriers</div>
+    <div class="authors"><strong>DR Harris</strong>, AF Palmer</div>
+    <div class="venue">Biotechnology progress 24 (6), 1215-1225, 2008</div>
+    <div class="links-row"><span class="cited">Cited by: 57</span></div>
+  </div>
+</div>
 
-          function flash_cache_stop() {
-            document.getElementById('flash_cache_image').style.opacity = "0";
-          }
-          flash_cache_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://benattal.github.io/flash-cache/">
-          <papertitle>Flash Cache: Reducing Bias in Radiance Cache Based Inverse Rendering</papertitle>
-        </a>
-        <br>
-        <a href="https://benattal.github.io/">Benjamin Attal</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-        <a href="https://phogzone.com/">Peter Hedman</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://www.cs.cmu.edu/~motoole2/">Matthew O'Toole</a>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>
-        <br>
-        <em>ECCV</em>, 2024 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
-        <br>
-        <a href="https://benattal.github.io/flash-cache/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2409.05867">arXiv</a>
-        <p></p>
-        <p>
-          Using radiance caches, importance sampling, and control variates helps reduce bias in inverse rendering, resulting in better estimates of geometry, materials, and lighting.
-        </p>
-      </td>
-    </tr>
+<div class="pub">
+  <img class="thumb" src="img/thumb17.png" alt="Thumbnail for publication 17">
+  <div>
+    <div class="title">Convection and hemoglobin-based oxygen carrier enhanced oxygen transport in a hepatic hollow fiber bioreactor</div>
+    <div class="authors">JP Sullivan, <strong>DR Harris</strong>, AF Palmer</div>
+    <div class="venue">Artificial Cells, Blood Substitutes, and Biotechnology 36 (4), 386-402, 2008</div>
+    <div class="links-row"><span class="cited">Cited by: 27</span></div>
+  </div>
+</div>
 
-                        
-            
-    <tr onmouseout="eclipse_stop()" onmouseover="eclipse_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='eclipse_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/eclipse_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/eclipse_before.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function eclipse_start() {
-            document.getElementById('eclipse_image').style.opacity = "1";
-          }
+<div class="pub">
+  <img class="thumb" src="img/thumb18.jpg" alt="Thumbnail for publication 18">
+  <div>
+    <div class="title">Novel strategies for transporting cellular hemoglobin‐based oxygen carriers in the systemic circulation</div>
+    <div class="authors"><strong>DR Harris</strong>, AF Palmer</div>
+    <div class="venue">Transfusion Alternatives in Transfusion Medicine 9 (4), 237-245, 2007</div>
+    <div class="links-row"><span class="cited">Cited by: 5</span></div>
+  </div>
+</div>
 
-          function eclipse_stop() {
-            document.getElementById('eclipse_image').style.opacity = "0";
-          }
-          eclipse_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://dorverbin.github.io/eclipse">
-          <papertitle>Eclipse: Disambiguating Illumination and Materials using Unintended Shadows</papertitle>
-        </a>
-        <br>
-        <strong>Dor Verbin</strong>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-        <a href="https://phogzone.com/">Peter Hedman</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://www.eecs.harvard.edu/~zickler/">Todd Zickler</a>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>
-        <br>
-        <em>CVPR</em>, 2024 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
-        <br>
-        <a href="https://dorverbin.github.io/eclipse">project page</a>
-        /
-        <a href="https://www.youtube.com/watch?v=amQLGyza3EU">video</a>
-        /
-        <a href="https://arxiv.org/abs/2305.16321">arXiv</a>
-        <p></p>
-        <p>
-        Shadows cast by unobserved occluders provide a cue for recovering materials and high-frequency illumination from images of diffuse objects.
-        </p>
-      </td>
-    </tr>
+<div class="pub">
+  <img class="thumb" src="img/thumb19.jpg" alt="Thumbnail for publication 19">
+  <div>
+    <div class="title">No Boundaries: A Cancer Surgeon's Odyssey (Book Review)</div>
+    <div class="authors"><strong>DR Harris</strong></div>
+    <div class="venue">Journal of the National Medical Association 98 (6), 982, 2006</div>
+  </div>
+</div>
 
-            
+<div class="pub">
+  <img class="thumb" src="img/thumb20.png" alt="Thumbnail for publication 20">
+  <div>
+    <div class="title">Vitamin E (alpha-tocopherol) induces Apotosis in Oral Cancer Cells by activating Scramblase.</div>
+    <div class="authors">X Gu, J Schwartz, D Harris, A Palmer</div>
+    <div class="venue">Journal of Nutrition (Supplement) 131 (11), 3152S, 2001</div>
+  </div>
+</div>
 
-            
-    <tr onmouseout="recon_stop()" onmouseover="recon_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='recon_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/recon.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/recon.png' width="160">
-        </div>
-        <script type="text/javascript">
-          function recon_start() {
-            document.getElementById('recon_image').style.opacity = "1";
-          }
-
-          function recon_stop() {
-            document.getElementById('recon_image').style.opacity = "0";
-          }
-          recon_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://reconfusion.github.io/">
-          <papertitle>ReconFusion: 3D Reconstruction with Diffusion Priors</papertitle>
-        </a>
-        <br>
-        <a href="https://www.cs.columbia.edu/~rundi/">Rundi Wu*</a>,
-        <a href="https://bmild.github.io/">Ben Mildenhall*</a>,
-        <a href="https://henzler.github.io/">Philipp Henzler</a>,
-        <a href="https://keunhong.com/">Keunhong Park</a>,
-        <a href="https://ruiqigao.github.io/">Ruiqi Gao</a>,
-        <a href="https://scholar.google.com/citations?user=_pKKv2QAAAAJ&hl=en/">Daniel Watson</a>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://poolio.github.io/">Ben Poole</a>,
-        <a href="https://holynski.org/">Aleksander Holynski*</a>
-        <br>
-        <em>CVPR</em>, 2024
-        <br>
-        <a href="https://reconfusion.github.io/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2312.02981">arXiv</a>
-        <p></p>
-        <p>
-        We finetune an image diffusion model to accept multiview inputs, then use it to regularize radiance field reconstruction.
-        </p>
-      </td>
-    </tr>
-
-            
-    <tr onmouseout="genten_stop()" onmouseover="genten_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='genten_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/genten.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/genten.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function genten_start() {
-            document.getElementById('genten_image').style.opacity = "1";
-          }
-
-          function genten_stop() {
-            document.getElementById('genten_image').style.opacity = "0";
-          }
-          genten_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://powers-of-10.github.io/">
-          <papertitle>Generative Powers of Ten</papertitle>
-        </a>
-        <br>
-        <a href="https://scholar.google.ch/citations?user=v3NXpJAAAAAJ&hl=en">Xiaojuan Wang</a>,
-        <a href="https://www.linkedin.com/in/jannekontkanen/">Janne Kontkanen</a>,
-        <a href="https://homes.cs.washington.edu/~curless/">Brian Curless</a>,
-        <a href="https://www.smseitz.com/">Steve Seitz</a>,
-        <a href="https://www.irakemelmacher.com/">Ira Kemelmacher</a>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://holynski.org/">Aleksander Holynski</a>
-        <br>
-        <em>CVPR</em>, 2024 &nbsp <font color="red"><strong>(Highlight)</strong></font>
-        <br>
-        <a href="https://powers-of-10.github.io/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2312.02149">arXiv</a>
-        <p></p>
-        <p>
-        We use a generative text-to-image model for creating videos with extreme zoom ins.
-        </p>
-      </td>
-    </tr>
-
-    <tr onmouseout="bog_stop()" onmouseover="bog_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='bog_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/bog.jpg" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/bog.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function bog_start() {
-            document.getElementById('bog_image').style.opacity = "1";
-          }
-
-          function bog_stop() {
-            document.getElementById('bog_image').style.opacity = "0";
-          }
-          bog_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://creiser.github.io/binary_opacity_grid/">
-          <papertitle>Binary Opacity Grids: Capturing Fine Geometric Detail for Mesh-Based View Synthesis</papertitle>
-        </a>
-        <br>
-				<a href="https://creiser.github.io/">Christian Reiser</a>,
-				<a href="http://stephangarbin.com/">Stephan J. Garbin</a>,
-				<a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-				<strong>Dor Verbin</strong>,
-				<a href="https://szeliski.org/RichardSzeliski.htm">Richard Szeliski</a>,
-				<a href="https://bmild.github.io/">Ben Mildenhall</a>,
-				<a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-				<a href="https://phogzone.com/">Peter Hedman</a>*,
-				<a href="https://www.cvlibs.net/">Andreas Geiger</a>*		
-        <br>
-        <em>SIGGRAPH</em>, 2024
-        <br>
-        <a href="https://creiser.github.io/binary_opacity_grid/">project page</a>
-        /
-        <a href="https://www.youtube.com/watch?v=2TPUmGRg8bM">video</a>
-        /
-        <a href="https://arxiv.org/abs/2402.12377">arXiv</a>
-        <p></p>
-        <p>
-        Applying anti-aliasing to a discrete opacity grid lets you render a hard representation into a soft image, and this enables highly-detailed mesh recovery.
-        </p>
-      </td>
-    </tr>
-            
-            
-    <tr onmouseout="boundatt_stop()" onmouseover="boundatt_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='boundatt_image'><video  width=100% muted autoplay loop>
-          <source src="img/boundatt.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/boundatt.png' width=100%>
-        </div>
-        <script type="text/javascript">
-          function boundatt_start() {
-            document.getElementById('boundatt_image').style.opacity = "1";
-          }
-
-          function boundatt_stop() {
-            document.getElementById('boundatt_image').style.opacity = "0";
-          }
-          boundatt_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://boundaryattention.github.io/">
-          <papertitle>Boundary Attention: Learning Curves, Corners, Junctions and Grouping
-</papertitle>
-        </a>
-        <br>
-        <a href="">Mia G. Polansky</a>,
-        <a href="">Charles Herrmann</a>,
-        <a href="https://hurjunhwa.github.io/">Junhwa Hur</a>,
-        <a href="https://deqings.github.io/">Deqing Sun</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://www.eecs.harvard.edu/~zickler/">Todd Zickler</a>,
-        <br>
-        <em>CoRR</em>, 2024
-        <br>
-        <a href="https://boundaryattention.github.io/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2401.00935">arXiv</a>
-        <p></p>
-        <p>
-        We design a new boundary-aware attention mechanism to quickly find boundaries at images with low SNRs. The output is similar to the <a href="#foj">field of junctions</a>, but this works ~100x faster!
-        </p>
-      </td>
-    </tr>
-
-            
-            
-    <tr onmouseout="nuvo_stop()" onmouseover="nuvo_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='nuvo_image'><video  width=100% muted autoplay loop>
-          <source src="img/nuvo.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/nuvo.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function nuvo_start() {
-            document.getElementById('nuvo_image').style.opacity = "1";
-          }
-
-          function nuvo_stop() {
-            document.getElementById('nuvo_image').style.opacity = "0";
-          }
-          nuvo_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://pratulsrinivasan.github.io/nuvo/">
-          <papertitle>Nuvo: Neural UV Mapping for Unruly 3D Representations</papertitle>
-        </a>
-        <br>
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <a href="http://stephangarbin.com/">Stephan J. Garbin</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>
-        <br>
-        <em>ECCV</em>, 2024
-        <br>
-        <a href="https://pratulsrinivasan.github.io/nuvo/">project page</a>
-        /
-        <a href="https://www.youtube.com/watch?v=hmJiOSTDQZI">video</a>
-        /
-        <a href="http://arxiv.org/abs/2312.05283">arXiv</a>
-        <p></p>
-        <p>
-        We use neural fields to recover editable UV mappings for challenging geometry (e.g. volumetric representations like NeRF or DreamFusion, or meshes extracted from them).
-        </p>
-      </td>
-    </tr>
-
-            
-            
-            
-            
-            
-            
-
-                        
-            
-            
-            
-    <tr onmouseout="zipnerf_stop()" onmouseover="zipnerf_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='zipnerf_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/zipnerf.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/zipnerf.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function zipnerf_start() {
-            document.getElementById('zipnerf_image').style.opacity = "1";
-          }
-
-          function zipnerf_stop() {
-            document.getElementById('zipnerf_image').style.opacity = "0";
-          }
-          zipnerf_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="http://jonbarron.info/zipnerf">
-          <papertitle>Zip-NeRF: Anti-Aliased Grid-Based Neural Radiance Fields</papertitle>
-        </a>
-        <br>
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <a href="https://phogzone.com/">Peter Hedman</a>
-        <br>
-        <em>ICCV</em>, 2023 &nbsp <font color="red"><strong>(Oral Presentation, Best Paper Finalist)</strong></font>
-        <br>
-        <a href="http://jonbarron.info/zipnerf">project page</a>
-        /
-        <a href="https://www.youtube.com/watch?v=xrrhynRzC8k">video</a>
-        /
-        <a href="https://arxiv.org/abs/2304.06706">arXiv</a>
-        <p></p>
-        <p>
-        We combine mip-NeRF 360 and Instant NGP to reconstruct very large scenes.
-        </p>
-      </td>
-    </tr>
-    
-
-    <tr onmouseout="nmf_stop()" onmouseover="nmf_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='nmf_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/nmf.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/nmf.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function nmf_start() {
-            document.getElementById('nmf_image').style.opacity = "1";
-          }
-
-          function nmf_stop() {
-            document.getElementById('nmf_image').style.opacity = "0";
-          }
-          nmf_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://half-potato.gitlab.io/posts/nmf/">
-          <papertitle>Neural Microfacet Fields for Inverse Rendering</papertitle>
-        </a>
-        <br>
-        <a href="https://half-potato.gitlab.io/">Alexander Mai</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://chei.ucsd.edu/team/fkuester/">Falko Kuester</a>,
-        <a href="https://people.eecs.berkeley.edu/~sfk/">Sara Fridovich-Keil</a>
-        <br>
-        <em>ICCV</em>, 2023
-        <br>
-        <a href="https://half-potato.gitlab.io/posts/nmf/">project page</a>
-        /
-        <a href="https://www.youtube.com/watch?v=dKJIGLrOSLk">video</a>
-        /
-        <a href="https://github.com/half-potato/nmf">code</a>
-        /
-        <a href="https://arxiv.org/abs/2303.17806">arXiv</a>
-        <p></p>
-        <p>
-        We treat each point in space as an infinitesimal volumetric surface element. Using MC-based rendering to fit this representation to a collection of images yields accurate geometry, materials, and illumination.
-        </p>
-      </td>
-    </tr>
-    <tr onmouseout="bakedsdf_stop()" onmouseover="bakedsdf_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='bakedsdf_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/bakedsdf_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/bakedsdf_before.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function bakedsdf_start() {
-            document.getElementById('bakedsdf_image').style.opacity = "1";
-          }
-
-          function bakedsdf_stop() {
-            document.getElementById('bakedsdf_image').style.opacity = "0";
-          }
-          bakedsdf_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://bakedsdf.github.io/">
-          <papertitle>BakedSDF: Meshing Neural SDFs for Real-Time View Synthesis</papertitle>
-        </a>
-        <br>
-        <a href="https://lioryariv.github.io/">Lior Yariv*</a>,
-        <a href="https://phogzone.com/">Peter Hedman*</a>,
-        <a href="https://creiser.github.io/">Christian Reiser</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <a href="https://szeliski.org/RichardSzeliski.htm">Richard Szeliski</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>
-        <br>
-        <em>SIGGRAPH</em>, 2023
-        <br>
-        <a href="https://bakedsdf.github.io/">project page</a>
-        /
-        <a href="https://www.youtube.com/watch?v=fThKXZ6uDTk">video</a>
-        /
-        <a href="https://arxiv.org/abs/2302.14859">arXiv</a>
-        <p></p>
-        <p>
-        We achieve real-time view synthesis by baking a high quality mesh and fine-tuning a lightweight appearance model on top.
-        </p>
-      </td>
-    </tr>
-
-            
-    <tr onmouseout="merf_stop()" onmouseover="merf_start()">
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='merf_image'><video  width=100% height=100% muted autoplay loop>
-          <source src="img/merf_after.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='img/merf_before.jpg' width="160">
-        </div>
-        <script type="text/javascript">
-          function merf_start() {
-            document.getElementById('merf_image').style.opacity = "1";
-          }
-
-          function merf_stop() {
-            document.getElementById('merf_image').style.opacity = "0";
-          }
-          merf_stop()
-        </script>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-        <a href="https://merf42.github.io/">
-          <papertitle>MERF: Memory-Efficient Radiance Fields for Real-time View Synthesis in Unbounded Scenes</papertitle>
-        </a>
-        <br>
-        <a href="https://creiser.github.io/">Christian Reiser</a>,
-        <a href="https://szeliski.org/RichardSzeliski.htm">Richard Szeliski</a>,
-        <strong>Dor Verbin</strong>,
-        <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-        <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-        <a href="https://www.cvlibs.net/">Andreas Geiger</a>,
-        <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-        <a href="https://phogzone.com/">Peter Hedman</a>
-        <br>
-        <em>SIGGRAPH</em>, 2023
-        <br>
-        <a href="https://merf42.github.io/">project page</a>
-        /
-        <a href="https://www.youtube.com/watch?v=3EACM2JAcxc">video</a>
-        /
-        <a href="https://arxiv.org/abs/2302.12249">arXiv</a>
-        <p></p>
-        <p>
-        We achieve real-time view synthesis using a volumetric rendering model with a compact representation combining a low resolution 3D feature grid and high resolution 2D feature planes.
-        </p>
-      </td>
-    </tr>
-
-
-            
-
-
-        <tr onmouseout="refnerf_stop()" onmouseover="refnerf_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='refnerf_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/refnerf.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/refnerf.jpg' width="160">
-            </div>
-            <script type="text/javascript">
-              function refnerf_start() {
-                document.getElementById('refnerf_image').style.opacity = "1";
-              }
-
-              function refnerf_stop() {
-                document.getElementById('refnerf_image').style.opacity = "0";
-              }
-              refnerf_stop()
-            </script>
-          </td>
-                <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://dorverbin.github.io/refnerf/index.html">
-                <papertitle>Ref-NeRF: Structured View-Dependent Appearance for Neural Radiance Fields</papertitle>
-              </a>
-              <br>
-              <strong>Dor Verbin</strong>,
-              <a href="https://phogzone.com/">Peter Hedman</a>,
-              <a href="https://bmild.github.io/">Ben Mildenhall</a>, 
-              <a href="https://www.eecs.harvard.edu/~zickler">Todd Zickler</a>,
-              <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-              <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>
-              <br>
-        <em>CVPR</em>, 2022 &nbsp <font color="red"><strong>(Oral Presentation, Best Student Paper Honorable Mention)</strong></font>
-              <br>
-              <a href="https://dorverbin.github.io/refnerf/index.html">project page</a>
-        /
-              <a href="https://arxiv.org/abs/2112.03907">arXiv</a>
-                    /
-                    <a href="https://github.com/google-research/multinerf">code</a>
-        /
-              <a href="https://youtu.be/qrdRH9irAlk">video</a>
-              <p></p>
-              <p>We modify NeRF's representation of view-dependent appearance to improve its representation of specular appearance, and recover accurate surface normals. Our method also enables view-consistent scene editing.</p>
-            </td>
-          </tr>
-						
-          <tr onmouseout="mip360_stop()" onmouseover="mip360_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one">
-                <div class="two" id='mip360_image'><video  width=100% height=100% muted autoplay loop>
-                <source src="img/kitchenlego_square320_crf23.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/kitchenlego_square320.jpeg' width="160">
-              </div>
-              <script type="text/javascript">
-                function mip360_start() {
-                  document.getElementById('mip360_image').style.opacity = "1";
-                }
-
-                function mip360_stop() {
-                  document.getElementById('mip360_image').style.opacity = "0";
-                }
-                mip360_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="http://jonbarron.info/mipnerf360">
-                <papertitle>Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields</papertitle>
-              </a>
-              <br>
-              <a href="https://jonbarron.info/">Jonathan T. Barron</a>,
-              <a href="https://bmild.github.io/">Ben Mildenhall</a>,
-              <strong>Dor Verbin</strong>,
-              <a href="https://pratulsrinivasan.github.io/">Pratul Srinivasan</a>,
-              <a href="https://phogzone.com/">Peter Hedman</a>
-              <br>
-							<em>CVPR</em>, 2022 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
-              <br>
-              <a href="http://jonbarron.info/mipnerf360">project page</a>
-              /
-              <a href="https://arxiv.org/abs/2111.12077">arXiv</a>
-              /
-                <a href="https://github.com/google-research/multinerf">code</a>
-                /
-              <a href="https://youtu.be/zBSH-k9GbV4">video</a>
-              <p></p>
-              <p>We extend mip-NeRF to produce realistic results on unbounded scenes.</p>
-            </td>
-          </tr>
-		
-        
-            
-            				
-          <tr onmouseout="foj_stop()" onmouseover="foj_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one" id="foj">
-                <div class="two" id='foj_image'><video  width=100% height=100% muted autoplay loop>
-                <source src="img/foj.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/foj.png' width="160">
-              </div>
-              <script type="text/javascript">
-                function foj_start() {
-                  document.getElementById('foj_image').style.opacity = "1";
-                }
-
-                function foj_stop() {
-                  document.getElementById('foj_image').style.opacity = "0";
-                }
-                foj_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="http://vision.seas.harvard.edu/foj/">
-                <papertitle>Field of Junctions: Extracting Boundary Structure at Low SNR</papertitle>
-              </a>
-              <br>
-              <strong>Dor Verbin</strong>,
-              <a href="https://www.eecs.harvard.edu/~zickler">Todd Zickler</a>
-              <br>
-							<em>ICCV</em>, 2021
-              <br>
-              <a href="http://vision.seas.harvard.edu/foj/">project page</a>
-              /
-              <a href="https://arxiv.org/abs/2011.13866">arXiv</a>
-              /
-                <a href="https://github.com/dorverbin/fieldofjunctions">code</a>
-              /
-              <a href="https://www.youtube.com/watch?v=M0VwBw_aVQA">video</a>
-              <p></p>
-              <p>By modeling each patch in an image as a generalized junction, our model uses concurrencies between different boundary elements such as junctions, corners, and edges, and manages to extract boundary structure from extremely noisy images where previous methods fail.</p>
-            </td>
-          </tr>            
-
-            
-            
-						
-          <tr onmouseout="uniqueness_stop()" onmouseover="uniqueness_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one">
-                <div class="two" id='uniqueness_image'><video  width=100% height=100% muted autoplay loop>
-                <source src="img/uniqueness.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/uniqueness.png' width="160">
-              </div>
-              <script type="text/javascript">
-                function uniqueness_start() {
-                  document.getElementById('uniqueness_image').style.opacity = "1";
-                }
-
-                function uniqueness_stop() {
-                  document.getElementById('uniqueness_image').style.opacity = "0";
-                }
-                uniqueness_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://arxiv.org/abs/2003.08885">
-                <papertitle>Unique Geometry and Texture from Corresponding Image Patches</papertitle>
-              </a>
-              <br>
-              <strong>Dor Verbin</strong>,
-              <a href="https://www.eecs.harvard.edu/~sjg/">Steven J. Gortler</a>,
-              <a href="https://www.eecs.harvard.edu/~zickler">Todd Zickler</a>
-              <br>
-							<em>TPAMI</em>, 2021
-              <br>
-              <a href="https://arxiv.org/abs/2003.08885">arXiv</a>
-              /
-              <a href="https://ieeexplore.ieee.org/document/9435133">paper</a>
-              /
-              <a href="https://www.youtube.com/watch?v=sHNtMOE7q-I">video (combined with SfT)</a>                
-              <p></p>
-              <p>We present a simple condition for the uniqueness of a solution to the shape from texture problem. We show that in the general case four views of a cyclostationary texture satisfy this condition and are therefore sufficient to uniquely determine shape.</p>
-            </td>
-          </tr>            
-            
-            
-						
-          <tr onmouseout="sft_stop()" onmouseover="sft_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one">
-                <div class="two" id='sft_image'>
-                <img src='img/sft_normals.jpg' width="160">
-                </div>
-                <img src='img/sft.jpg' width="160">
-                </div>
-              <script type="text/javascript">
-                function sft_start() {
-                  document.getElementById('sft_image').style.opacity = "1";
-                }
-
-                function sft_stop() {
-                  document.getElementById('sft_image').style.opacity = "0";
-                }
-                sft_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="http://vision.seas.harvard.edu/sft/">
-                <papertitle>Toward a Universal Model for Shape from Texture</papertitle>
-              </a>
-              <br>
-              <strong>Dor Verbin</strong>,
-              <a href="https://www.eecs.harvard.edu/~zickler">Todd Zickler</a>
-              <br>
-							<em>CVPR</em>, 2020
-              <br>
-              <a href="http://vision.seas.harvard.edu/sft/">project page</a>
-              /
-              <a href="http://vision.seas.harvard.edu/sft/SFT_CVPR2020.pdf">paper</a>
-              /
-              <a href="http://vision.seas.harvard.edu/sft/SFT_CVPR2020_supp.pdf">supplement</a>
-                /
-                <a href="https://github.com/dorverbin/shapefromtexture">code and data</a>
-              /
-              <a href="https://www.youtube.com/watch?v=SAcOQc8tGqk">video</a>
-              <p></p>
-              <p>We formulate the shape from texture problem as a 3-player game. This game simultaneously estimates the underlying flat texture and object shape, and it succeeds for a large variety of texture types.</p>
-            </td>
-          </tr>            
-            
-					
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <td style="padding:0px">
-              <br>
-              <p style="text-align:right;font-size:small;">
-                I'm also using <a href="http://jonbarron.info" style="text-align:right;font-size:small;">Jon's</a> website template.
-              </p>
-            </td>
-          </tr>
-        </tbody></table>
-      </td>
-    </tr>
-  </table>
+<div class="pub">
+  <img class="thumb" src="img/thumb21.png" alt="Thumbnail for publication 21">
+  <div>
+    <div class="title">Vitamin E (alpha-tocopherol) induces Apotosis in Oral Cancer Cells by activating Scramblase</div>
+    <div class="authors">X Gu, J Schwartz, D Harris, A Palmer</div>
+    <div class="venue">Proceedings of the American Association for Cancer Research 42, 441, 2001</div>
+  </div>
+</div>
 </body>
-
 </html>
